@@ -1,5 +1,5 @@
 {
-  "name": "specforge-cli",
+  "name": "specforge-openapi-cli",
   "version": "0.1.0",
   "description": "Zero-dependency OpenAPI & JSON-Schema breaking-change diff, validation, and deterministic mock CLI for CI/CD.",
   "type": "module",
@@ -7,7 +7,19 @@
     "specforge": "./bin/specforge.mjs"
   },
   "exports": {
-    ".": "./src/cli.ts"
+    ".": {
+      "types": "./dist/cli.d.ts",
+      "default": "./dist/cli.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
   },
   "scripts": {
     "test": "node --test test/cli.test.mjs"
@@ -15,7 +27,10 @@
   "homepage": "https://specforge.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/specforge-dev/specforge-studio"
+    "url": "https://github.com/specforge-dev/specforge-openapi-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/specforge-dev/specforge-openapi-cli/issues"
   },
   "keywords": [
     "openapi",

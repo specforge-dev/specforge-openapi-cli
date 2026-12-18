@@ -1,27 +1,38 @@
-# specforge-cli (MIT)
+# specforge-openapi-cli (MIT)
 
-Zero-dependency Node v22+ CLI for semantic OpenAPI & JSON-Schema breaking-change detection, `$ref` validation, and deterministic mock JSON generation.
+Zero-dependency Node.js (`>=18`) CLI for semantic OpenAPI & JSON-Schema breaking-change detection, `$ref` validation, and deterministic mock JSON generation.
 
 - **Web Diff Studio (Zero Upload):** https://specforge.dev
-- **VS Code & Open VSX Extension:** `SpecForge: OpenAPI Contract Diff & Mock Preview`
-- **Enterprise CI & Dual-License:** https://specforge.dev/#pricing
+- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=specforge.specforge-openapi-diff
+- **Open VSX (Cursor / Windsurf / VSCodium):** https://open-vsx.org/extension/specforge/specforge-openapi-diff
+- **SpecForge EdgeKit & Enterprise CI:** https://specforge.dev/#pricing
 
 ## Quickstart
 
 ```bash
 # Diff two YAML/JSON specs and fail CI on breaking changes
-node bin/specforge.mjs diff main.yaml pr.yaml --format md --fail-on-breaking
+npx specforge-openapi-cli diff main.yaml pr.yaml --format md --fail-on-breaking
 
 # Preview deterministic endpoint mock JSON
-node bin/specforge.mjs mock openapi.yaml --path /invoices --method GET
+npx specforge-openapi-cli mock openapi.yaml --path /invoices --method GET
 
 # Validate syntax and all local #/ $ref pointers
-node bin/specforge.mjs validate openapi.yaml
+npx specforge-openapi-cli validate openapi.yaml
 ```
 
 ## GitHub Actions CI Gate
 
 ```yaml
 - name: SpecForge OpenAPI Breaking-Change Gate
-  run: npx specforge-cli diff main.yaml openapi.yaml --format md --fail-on-breaking
+  run: npx specforge-openapi-cli diff main.yaml openapi.yaml --format md --fail-on-breaking
 ```
+
+## Local Development
+
+```bash
+npm test
+```
+
+## License
+
+MIT © 2026 SpecForge

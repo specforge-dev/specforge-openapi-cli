@@ -1,0 +1,30 @@
+{
+  "name": "specforge-cli",
+  "version": "0.1.0",
+  "description": "Zero-dependency OpenAPI & JSON-Schema breaking-change diff, validation, and deterministic mock CLI for CI/CD.",
+  "type": "module",
+  "bin": {
+    "specforge": "./bin/specforge.mjs"
+  },
+  "exports": {
+    ".": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "homepage": "https://specforge.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/specforge-dev/specforge-studio"
+  },
+  "keywords": [
+    "openapi",
+    "swagger",
+    "cli",
+    "diff",
+    "breaking-change",
+    "json-schema",
+    "mock"
+  ],
+  "license": "MIT"
+}

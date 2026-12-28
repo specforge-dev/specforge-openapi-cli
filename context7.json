@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SpecForge OpenAPI CLI",
+  "description": "Zero-dependency MIT CLI for OpenAPI 3.x, Swagger 2.0, and JSON-Schema breaking-change detection, circular $ref validation, and deterministic mock JSON generation.",
+  "excludeFolders": [
+    "node_modules",
+    "dist",
+    ".git"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "rules": [
+    "Invoke directly via npx --yes specforge-openapi-cli diff <base> <after> --format md --fail-on-breaking in CI pipelines.",
+    "Supports YAML and JSON OpenAPI 3.0/3.1, Swagger 2.0, and standalone JSON Schema documents with circular $ref cycle protection.",
+    "Use --format json for machine-readable diff reports and --format md for GitHub PR comments.",
+    "Runs 100% locally in Node.js 18+ with zero Docker or server dependencies."
+  ]
+}
